@@ -1,0 +1,126 @@
+name: atomoshub
+
+services:
+  postgres:
+    build:
+      context: .
+      target: database
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hub_admin
+      POSTGRES_DB: hub_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD}
+      ATOMOSHUB_DB_PASSWORD: ${ATOMOSHUB_DB_PASSWORD:?Configure ATOMOSHUB_DB_PASSWORD}
+      DOCUSEAL_DB_PASSWORD: ${DOCUSEAL_DB_PASSWORD:?Configure DOCUSEAL_DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U hub_admin -d hub_admin"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://atomoshub:${ATOMOSHUB_DB_PASSWORD}@postgres:5432/atomoshub
+      APP_ORIGIN: ${APP_ORIGIN:-http://127.0.0.1:3212}
+      BIND_HOST: 0.0.0.0
+      PORT: 3000
+      DOCUSEAL_INTERNAL_URL: ${DOCUSEAL_INTERNAL_URL:-http://docuseal:3000}
+      DOCUSEAL_PUBLIC_URL: ${DOCUSEAL_PUBLIC_URL:-http://127.0.0.1:3215}
+      DOCUSEAL_API_KEY: ${DOCUSEAL_API_KEY:-}
+      DOCUSEAL_WEBHOOK_SECRET: ${DOCUSEAL_WEBHOOK_SECRET:-}
+      DOCUSEAL_SEND_EMAIL: ${DOCUSEAL_SEND_EMAIL:-0}
+      CONTRACT_RENDER_URL: http://contract-pdf:3000
+      CONTRACT_SENDER_NAME: ${CONTRACT_SENDER_NAME:-}
+      CONTRACT_SENDER_EMAIL: ${CONTRACT_SENDER_EMAIL:-}
+      ASAAS_ENVIRONMENT: ${ASAAS_ENVIRONMENT:-production}
+      ASAAS_ACCOUNT_ID: ${ASAAS_ACCOUNT_ID:-principal}
+      ASAAS_WRITE_TOKEN: ${ASAAS_WRITE_TOKEN:-}
+      ASAAS_READ_TOKEN: ${ASAAS_READ_TOKEN:-}
+      ASAAS_WEBHOOK_TOKEN: ${ASAAS_WEBHOOK_TOKEN:-}
+      ATOMOS_CHAT_TOKEN: ${ATOMOS_CHAT_TOKEN:-}
+      ATOMOS_CHAT_WEBHOOK_ORIGIN: ${ATOMOS_CHAT_WEBHOOK_ORIGIN:-${DOCUSEAL_PUBLIC_URL:-}}
+      ATOMOS_GESTAO_TOKEN: ${ATOMOS_GESTAO_TOKEN:-}
+      ATOMOSSIGN_PUBLIC_URL: ${ATOMOSSIGN_PUBLIC_URL:-}
+      ATOMOSSIGN_SECRET: ${ATOMOSSIGN_SECRET:-}
+      ATOMOSSIGN_SMTP_HOST: ${ATOMOSSIGN_SMTP_HOST:-${DOCUSEAL_SMTP_ADDRESS:-}}
+      ATOMOSSIGN_SMTP_PORT: ${ATOMOSSIGN_SMTP_PORT:-${DOCUSEAL_SMTP_PORT:-587}}
+      ATOMOSSIGN_SMTP_USER: ${ATOMOSSIGN_SMTP_USER:-${DOCUSEAL_SMTP_USERNAME:-}}
+      ATOMOSSIGN_SMTP_PASSWORD: ${ATOMOSSIGN_SMTP_PASSWORD:-${DOCUSEAL_SMTP_PASSWORD:-}}
+      ATOMOSSIGN_SEALER_URL: ${ATOMOSSIGN_SEALER_URL:-}
+      ATOMOSSIGN_SEALER_CA_FILE: ${ATOMOSSIGN_SEALER_CA_FILE:-}
+      ATOMOSSIGN_SEALER_TOKEN_FILE: ${ATOMOSSIGN_SEALER_TOKEN_FILE:-}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/healthz').then(response=>{if(!response.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HUB_PORT:-3212}:8080"
+
+  docuseal:
+    build: ./docker/docuseal
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://docuseal:${DOCUSEAL_DB_PASSWORD}@postgres:5432/docuseal
+      HOST: ${DOCUSEAL_HOST:-}
+      FORCE_SSL: ${DOCUSEAL_FORCE_SSL:-false}
+      SMTP_ADDRESS: ${DOCUSEAL_SMTP_ADDRESS:-}
+      SMTP_PORT: ${DOCUSEAL_SMTP_PORT:-587}
+      SMTP_USERNAME: ${DOCUSEAL_SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${DOCUSEAL_SMTP_PASSWORD:-}
+      SMTP_FROM: sign@atomoschat.com.br
+      SMTP_AUTHENTICATION: ${DOCUSEAL_SMTP_AUTHENTICATION:-plain}
+      SMTP_ENABLE_STARTTLS: ${DOCUSEAL_SMTP_ENABLE_STARTTLS:-true}
+    ports:
+      - "127.0.0.1:${DOCUSEAL_PORT:-3215}:3000"
+    volumes:
+      - docuseal-data:/data
+
+  docuseal-public:
+    build:
+      context: .
+      target: docuseal-public
+    profiles: ["assinaturas-publicas"]
+    restart: unless-stopped
+    depends_on:
+      - docuseal
+
+  docuseal-tunnel:
+    image: cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+    profiles: ["assinaturas-publicas"]
+    restart: unless-stopped
+    depends_on:
+      - docuseal-public
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${DOCUSEAL_TUNNEL_TOKEN:-}
+
+  contract-pdf:
+    image: gotenberg/gotenberg@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+    restart: unless-stopped
+    command: ["gotenberg", "--api-timeout=45s", "--log-level=warn", "--chromium-deny-private-ips", "--chromium-deny-public-ips", "--api-disable-download-from", "--webhook-disable"]
+
+volumes:
+  postgres-data:
+  docuseal-data:

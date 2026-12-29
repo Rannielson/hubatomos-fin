@@ -1,0 +1,20 @@
+.charge-amount{white-space:nowrap}
+.charge-edit-form{display:grid;grid-template-columns:repeat(2,minmax(0,220px));align-items:end;gap:14px;max-width:560px;padding:0 18px 18px}
+.charge-edit-form .form-actions{grid-column:1/-1;justify-content:flex-start;padding-top:0}
+.charge-edit-form input[type=date]{min-height:42px}
+.charge-actions-trigger{white-space:nowrap;gap:5px;min-height:36px;padding-inline:9px}
+.charge-actions-trigger svg,.charge-actions-menu svg{width:15px;height:15px;flex:none}
+.charge-actions-trigger[aria-expanded=true]{background:var(--tint);color:var(--green)}
+.charge-actions-menu a{display:flex;align-items:center;gap:9px;min-height:38px;border-radius:7px;padding:0 9px;text-align:left;font-size:12px;font-weight:600}
+.charge-actions-menu a:hover,.charge-actions-menu a:focus-visible{background:var(--surface);color:var(--green);outline-offset:-2px}
+#emitir-nota{scroll-margin-top:18px}
+#emitir-nota form{display:grid;max-width:840px;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 18px 18px}
+#emitir-nota textarea{font:inherit;resize:vertical}
+#emitir-nota .form-wide{grid-column:1/-1}
+@media(max-width:640px){
+  .charge-actions-trigger,.charge-actions-menu a{min-height:44px}
+  .charge-edit-form{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
+  .charge-edit-form .form-actions .app-button{flex:0 1 auto}
+  #emitir-nota form{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
+}
+@media(prefers-reduced-motion:no-preference){.charge-actions-menu:popover-open{animation:hub-fade-in 130ms ease-out both}}

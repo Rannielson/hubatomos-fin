@@ -1,0 +1,57 @@
+.charge-range-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;min-height:41px;padding:8px 10px;background:var(--field);color:var(--muted);border:1px solid var(--line);border-radius:9px;font:inherit;cursor:pointer}
+.charge-range-trigger:hover,.charge-range-trigger[aria-expanded=true]{border-color:var(--green)}
+.charge-range-trigger.has-range{color:var(--text)}
+.charge-range-value{display:flex;align-items:center;gap:7px;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.charge-range-trigger svg{width:17px;height:17px;flex:none}
+.charge-calendar{position:fixed;width:min(484px,calc(100vw - 24px));z-index:2;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 8px 28px rgb(0 0 0 / .18);transform-origin:top left}
+.charge-calendar-nav,.charge-calendar-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.charge-calendar-nav p{font-size:11px;color:var(--muted);margin:0;text-align:center}
+.charge-calendar-nav .icon-button{height:30px;min-width:30px}
+.charge-calendar-nav .icon-button svg{width:14px;height:14px}
+.charge-calendar-nav .icon-button:disabled{opacity:.4}
+.charge-month-prev svg{transform:rotate(180deg)}
+.charge-calendar-months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:6px 0 8px}
+.charge-calendar-month + .charge-calendar-month{padding-left:12px;border-left:1px solid var(--line)}
+.charge-calendar-month h3{margin:0 0 4px;text-align:center;font-size:12px;text-transform:capitalize}
+.charge-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;align-items:center;font-variant-numeric:tabular-nums}
+.charge-weekday{color:var(--muted);font-size:10px;padding-block:4px}
+.charge-calendar-days button{border:1px solid transparent;background:none;color:var(--text);font:inherit;font-size:12px;cursor:pointer;min-height:28px;padding:0;border-radius:6px}
+.charge-calendar-days button:hover,.charge-calendar-days .in-range{background:var(--tint)}
+.charge-calendar-days [aria-current=date]{border-color:var(--green)}
+.charge-calendar-days [aria-pressed=true]{background:var(--button);color:var(--button-text)}
+.charge-calendar-foot{border-top:1px solid var(--line);padding-top:8px}
+.charge-calendar-foot .app-button{min-height:32px;font-size:11px}
+.hub-calendar-trigger { min-height: 42px; }
+.hub-calendar-trigger:disabled { opacity: .6; cursor: default; }
+.hub-calendar-trigger[aria-invalid=true] { border-color: var(--app-chart-c); }
+.hub-calendar-error { color: var(--app-chart-c); display: block; }
+.hub-calendar-error[hidden] { display: none; }
+.app-document input[data-hub-calendar] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.finance-month-form .hub-calendar-trigger { min-height: 39px; width: auto; }
+.hub-calendar-single {
+  box-sizing: border-box;
+  width: min(314px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  inset: auto;
+  margin: 0;
+  color: var(--text);
+  overflow: auto;
+}
+.charge-calendar-days button:disabled { color: var(--muted); opacity: .48; cursor: default; background: none; }
+.charge-calendar-year { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; }
+.charge-calendar-year button { min-height: 36px; text-transform: capitalize; }
+.charge-calendar-days [aria-current=true] { border-color: var(--green); }
+@media (max-width: 640px) {
+  .charge-calendar-days button { min-height: 36px; }
+  .charge-filter-popover .charge-calendar { position: static; width: auto; margin-top: 6px; box-shadow: none; }
+}

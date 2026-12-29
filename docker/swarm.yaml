@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: atomoshub
+      POSTGRES_DB: atomoshub
+      POSTGRES_PASSWORD_FILE: /run/secrets/hub_db_password
+    secrets:
+      - hub_db_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - private
+    deploy:
+      placement:
+        constraints: [node.hostname == atomos01]
+  api:
+    image: ${HUB_API_IMAGE:?}
+    entrypoint: ["/bin/sh", "-ec", "exec node --env-file=/run/secrets/hub_runtime server.mjs"]
+    environment:
+      APP_ORIGIN: https://hub.atomos.tech
+      BOLETO_BATCH_SEND_ENABLED: "${BOLETO_BATCH_SEND_ENABLED:-1}"
+      BIND_HOST: 0.0.0.0
+      PORT: '3000'
+      CONTRACT_RENDER_URL: http://contract-pdf:3000
+    secrets:
+      - hub_runtime
+    networks:
+      - private
+      - outgoing
+    deploy:
+      placement:
+        constraints: [node.hostname == atomos01]
+      update_config:
+        order: stop-first
+        failure_action: rollback
+  frontend:
+    image: ${HUB_FRONTEND_IMAGE:?}
+    environment:
+      HUB_API_UPSTREAM: carteira_hub_api:3000
+    networks:
+      - private
+      - ingress-proxy
+    deploy:
+      placement:
+        constraints: [node.hostname == atomos01]
+      labels:
+        traefik.enable: 'true'
+        traefik.docker.network: minha_rede
+        traefik.http.routers.carteira-hub.rule: Host(`hub.atomos.tech`)
+        traefik.http.routers.carteira-hub.entrypoints: websecure
+        traefik.http.routers.carteira-hub.tls: 'true'
+        traefik.http.routers.carteira-hub.tls.certresolver: letsencryptresolver
+        traefik.http.services.carteira-hub.loadbalancer.server.port: '8080'
+  contract-pdf:
+    image: gotenberg/gotenberg@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+    command: ["gotenberg", "--api-timeout=45s", "--log-level=warn", "--chromium-deny-private-ips", "--chromium-deny-public-ips", "--api-disable-download-from", "--webhook-disable"]
+    networks:
+      - private
+    deploy:
+      placement:
+        constraints: [node.hostname == atomos01]
+
+volumes:
+  postgres-data:
+
+networks:
+  private:
+    driver: overlay
+    internal: true
+    attachable: true
+  outgoing:
+    driver: overlay
+  ingress-proxy:
+    name: minha_rede
+    external: true
+
+secrets:
+  hub_db_password:
+    external: true
+    name: carteira_hub_db_password_v1
+  hub_runtime:
+    external: true
+    name: ${HUB_RUNTIME_SECRET:-carteira_hub_runtime_v1}

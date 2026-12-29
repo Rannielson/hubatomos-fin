@@ -1,0 +1,35 @@
+.boleto-batch-toolbar, .boleto-batch-toolbar form, .boleto-batch-confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.boleto-batch-toolbar {
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.boleto-batch-toolbar form { margin: 0; }
+.boleto-batch-toolbar .check-choice { font-size: 12px; cursor: pointer; }
+.boleto-batch-count, .boleto-batch-confirm span { font-size: 12px; color: var(--muted); }
+.boleto-batch-client { display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+.boleto-batch-client > div { min-width: 0; }
+.boleto-batch-checkbox { display: inline-grid; place-items: center; width: 24px; flex: none; cursor: pointer; }
+.boleto-batch-checkbox input, .boleto-batch-all input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.boleto-batch-selected td { background: var(--tint); }
+.boleto-batch-confirm { padding: 14px 16px; justify-content: space-between; border-top: 1px solid var(--line); }
+.boleto-batch-copy > div { padding: 0 16px 12px; }
+.boleto-batch-copy p { margin: 8px 0; }
+@media(max-width: 640px) {
+  .boleto-batch-toolbar { padding-inline: 12px; }
+  .boleto-batch-toolbar form { width: 100%; justify-content: space-between; }
+  .boleto-batch-toolbar form .app-button { width: 100%; }
+  .boleto-batch-checkbox { width: 26px; min-height: 36px; place-items: start center; }
+}

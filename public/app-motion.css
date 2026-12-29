@@ -1,0 +1,14 @@
+@media(prefers-reduced-motion:no-preference){
+  .app-document :is(.app-button,.icon-button,.secondary,.filter-group a,.app-nav a,.finance-nav-toggle,.charge-range-trigger,.charge-calendar-days button,.check-choice){
+    transition:background-color 130ms ease-out,border-color 130ms ease-out,color 130ms ease-out,transform 105ms ease-out;
+  }
+  .app-document :is(.app-button,.icon-button,.secondary,.charge-range-trigger):active:not(:disabled){transform:scale(.98)}
+  .app-document :is(.review-dialog[open],.charge-calendar:not([hidden])){
+    animation:hub-surface-enter 160ms cubic-bezier(.18,.8,.3,1) both;
+  }
+  .app-document .charge-filter-popover:popover-open{animation:hub-fade-in 130ms ease-out both}
+  .app-document .review-dialog[open]::backdrop{animation:hub-fade-in 150ms ease-out both}
+  .app-document :is(.app-notice,.fiscal-preview-sheet canvas:not([hidden])){animation:hub-fade-in 135ms ease-out both}
+}
+@keyframes hub-surface-enter{from{opacity:0;transform:translateY(4px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes hub-fade-in{from{opacity:0}to{opacity:1}}

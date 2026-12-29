@@ -1,0 +1,22 @@
+{
+  "ClientName": "Empresa Exemplo",
+  "LegalName": "Exemplo Ltda.",
+  "Document": "00.000.000/0000-00",
+  "Address": "Rua A, 1 - Centro - Caruaru/PE",
+  "CEP": "00000-000",
+  "PlanName": "Plano de Demonstração",
+  "LimiteAtendentes": "20",
+  "QuantidadeNumerosWhatsApp": "3",
+  "LimiteContatosAtivos": "3.000",
+  "MonthlyValue": "R$ 789,90",
+  "SetupValue": "R$ 1.200,00",
+  "TermMonths": 12,
+  "TermLabel": "12 meses",
+  "DueDay": 15,
+  "ProposalDate": "02/12/2026",
+  "ValidUntil": "01/01/2027",
+  "ContractNumber": "DEMO-2026-001",
+  "MissingFields": null,
+  "ContractType": "",
+  "PartnershipSummaryHTML": ""
+}

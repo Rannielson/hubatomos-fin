@@ -1,0 +1,38 @@
+.profile-payment-table th { vertical-align: bottom; }
+.profile-payment-table :is(td,th):nth-child(n+2):nth-child(-n+6) { white-space: nowrap; }
+.profile-payment-table td:first-child { overflow-wrap: anywhere; min-width: 0; }
+.profile-payment-table td:first-child strong { line-height: 1.45; }
+.profile-payment-table .profile-payment-delay { color: var(--app-amber); }
+.profile-payment-table :is(th,td):nth-child(5) { text-align: right; }
+.profile-payment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+}
+.profile-payment-actions :is(a,button) { font-size: 11px; min-height: 32px; }
+.profile-payment-actions button { padding-inline: 8px; }
+.profile-payment-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+.profile-payment-note .fiscal-downloads { gap: 5px; }
+.profile-payment-dialog { max-height: calc(100dvh - 24px); }
+.profile-payment-dialog > header { align-items: flex-start; }
+.profile-payment-dialog .review-dialog-body > .app-details { margin-top: 10px; }
+@media(max-width: 690px) {
+  .profile-payment-table td { gap: 8px 12px; }
+  .profile-payment-table td[data-label="Ações"] {
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    margin-top: 3px;
+    align-items: center;
+  }
+  .profile-payment-table td[data-label="Ações"]::before { align-self: flex-start; margin-top: 8px; }
+  .profile-payment-actions :is(a,button) { min-height: 36px; }
+}

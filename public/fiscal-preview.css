@@ -1,0 +1,35 @@
+.fiscal-preview-open[hidden]{display:none}
+.fiscal-preview-open.app-button{min-height:34px;padding-inline:9px;gap:5px;color:var(--green)}
+.fiscal-preview-open svg{width:15px;height:15px}
+.receipt-fiscal-status{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.receipt-fiscal-status .fiscal-preview-open{white-space:nowrap}
+.fiscal-preview{width:min(800px,calc(100% - 24px));overflow:hidden}
+.fiscal-preview[open]{display:flex;flex-direction:column}
+.fiscal-preview>header{align-items:center;flex:none}
+.fiscal-preview>header p{margin-bottom:0}
+.fiscal-preview-tools{display:flex;gap:8px;align-items:center;flex:none}
+.fiscal-preview-tools .app-button{white-space:nowrap}
+.fiscal-preview-sheet{display:grid;min-height:min(300px,54dvh);overflow:auto;overscroll-behavior:contain;background:var(--surface)}
+.fiscal-preview-status{display:grid;justify-items:center;gap:12px;margin:auto;padding:20px;text-align:center;color:var(--muted)}
+.fiscal-preview-status p{margin:0}
+.fiscal-preview-spinner{width:26px;height:26px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+  .fiscal-preview-spinner{animation:fiscal-preview-rotate 720ms linear infinite}
+}
+@keyframes fiscal-preview-rotate{to{transform:rotate(360deg)}}
+.fiscal-preview-sheet:has(.fiscal-preview-summary:not([hidden])){min-height:0}
+.fiscal-preview-summary{padding:16px 18px;color:var(--muted);font-size:12px}
+.fiscal-preview-summary dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 12px}
+.fiscal-preview-summary dd{margin:3px 0 0;color:var(--text);font-weight:600;font-size:14px}
+.fiscal-preview-summary p{margin:0}
+.fiscal-preview-sheet canvas{display:block;width:calc(100% - 28px);max-width:660px;height:auto;margin:14px auto;background:#fff;box-shadow:0 1px 6px #0003}
+.fiscal-preview-pages{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.fiscal-preview-pages .app-button:disabled{cursor:default}
+@media(max-width:540px){
+  .fiscal-preview>header{gap:8px}
+  .fiscal-preview-tools{gap:5px}
+  .fiscal-preview-tools .app-button{min-height:44px;padding-inline:8px}
+  .fiscal-preview-tools .review-close{min-width:44px}
+  .fiscal-preview-open.app-button{min-height:42px}
+  .fiscal-preview-sheet canvas{width:calc(100% - 12px);margin:6px auto}
+}

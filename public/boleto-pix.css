@@ -1,0 +1,50 @@
+.boleto-pix-page {
+  width: min(100% - 24px, 500px);
+  margin: clamp(20px, 7vh, 72px) auto;
+}
+.boleto-pix-card { overflow: hidden; }
+.boleto-pix-card > header {
+  background: #18261b;
+  color: #fff;
+  padding: 14px 20px;
+  border-bottom: 3px solid #b2d96b;
+}
+.boleto-pix-brand { display: inline-flex; align-items: center; gap: 5px; font-size: 16px; }
+.boleto-pix-brand img { margin-right: 3px; }
+.boleto-pix-body { padding: 20px; }
+.boleto-pix-body h1 { font-size: clamp(24px, 6vw, 32px); margin: 0 0 14px; line-height: 1.2; }
+.boleto-pix-body p { color: var(--muted); font-size: 13px; }
+.boleto-pix-facts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  padding: 12px;
+  margin: 0 0 14px;
+  background: var(--tint);
+  border-radius: 8px;
+  gap: 6px 12px;
+}
+.boleto-pix-facts dt { color: var(--muted); font-size: 11px; }
+.boleto-pix-facts dd { font-weight: 600; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
+.boleto-pix-code.webhook-field {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.boleto-pix-code label { color: var(--muted); font-size: 12px; }
+.boleto-pix-code input {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  padding: 8px;
+  font: 13px monospace;
+  min-height: 40px;
+}
+.boleto-pix-code .app-button { min-height: 44px; }
+.boleto-pix-code .app-primary {
+  background: var(--button);
+  color: var(--button-text);
+  border-color: transparent;
+}
+.boleto-pix-code .app-primary:hover { background: var(--button-hover); }
+.boleto-pix-body > .app-button { text-decoration: none; }

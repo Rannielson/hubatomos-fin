@@ -1,0 +1,25 @@
+{
+  "name": "atomos-carteira",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "user:add": "node --env-file-if-exists=.env create-user.mjs",
+    "check": "for file in *.mjs public/ui.js; do node --check \"$file\" || exit; done",
+    "sync": "node --env-file-if-exists=.env sync.mjs",
+    "demo:seed": "node --env-file-if-exists=.env demo.mjs",
+    "test": "node --test",
+    "reconcile:monthly": "node --env-file-if-exists=.env reconcile-monthly.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.3",
+    "pdfjs-dist": "6.5.438",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "saxes": "^6.0.0",
+    "xml-crypto": "^6.4.0"
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{{titulo}} · Grupo Átomos</title>
+  <style>
+    :root { color-scheme: light; supported-color-schemes: light; }
+    * { box-sizing: border-box; }
+    table { border-spacing: 0; }
+    body { margin: 0; }
+    .cta:hover { background: #b8e758 !important; }
+    .cta:focus-visible { outline: 3px solid #466e22; }
+    @media (max-width: 560px) {
+      .outer { padding: 14px !important; }
+      .pad { padding: 23px 18px !important; }
+      h1 { font-size: 35px !important; }
+      .amount { font-size: 33px !important; }
+      .boleto-hero { padding: 23px 12px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#182018">
+  <table role="presentation" width="100%" bgcolor="#ffffff" cellspacing="0" cellpadding="0" border="0">
+    <tr>
+      <td class="outer" align="center" style="padding:30px 22px">
+        <!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;text-align:left">
+          <tr>
+            <td align="center" bgcolor="#080a09" style="text-align:center;background-color:#080a09;color:#ffffff;padding:18px 24px;font-size:23px;letter-spacing:-1px;border-radius:12px 12px 0 0">
+              <img src="cid:marca-boleto@atomoschat.com.br" width="32" height="32" style="vertical-align:middle;margin-right:7px" alt="">Grupo <b>Átomos</b>
+            </td>
+          </tr>
+          <tr>
+            <td class="pad" bgcolor="#ffffff" style="border:1px solid #dfe5da;border-top:3px solid #b2d96b;border-radius:0 0 12px 12px;padding:32px;background:#fff">
+              {{cabecalho}}
+              <p style="font-size:16px;line-height:1.55;margin:0 0 20px;overflow-wrap:anywhere">Olá, equipe financeira.<br>{{mensagem}}</p>
+              <table role="presentation" width="100%" bgcolor="#f5f9ed" cellspacing="0" cellpadding="0" border="0" style="background-color:#f5f9ed;border-radius:10px">
+                <tr><td style="padding:20px 22px 12px;color:#45533d;font-size:15px">Valor do boleto<br><strong class="amount" style="color:#182018;font-size:42px;letter-spacing:-1.8px;line-height:1.35">{{valor}}</strong></td></tr>
+                {{produto}}
+                <tr><td style="padding:0 22px 20px;font-size:16px;color:#374131">Vencimento &nbsp; <strong>{{vencimento}}</strong></td></tr>
+              </table>
+              {{acao_final}}
+              {{pix}}
+              {{rodape}}
+            </td>
+          </tr>
+          <tr><td style="padding:16px 0;color:#60695e;font-size:12px">Grupo Átomos</td></tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
